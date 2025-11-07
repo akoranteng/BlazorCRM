@@ -1,6 +1,6 @@
-﻿using BlazorCRM;
-using BlazorCRM.Components;
-using Syncfusion.Blazor;
+﻿using Syncfusion.Blazor;
+using SyncfusionBlazorApp1;
+using SyncfusionBlazorApp1.Components;
 
 var builder = WebApplication.CreateBuilder(args);
 

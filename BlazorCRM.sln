@@ -1,9 +1,14 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
-VisualStudioVersion = 17.14.36616.10 d17.14
+VisualStudioVersion = 17.14.36616.10
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BlazorCRM", "BlazorCRM\BlazorCRM.csproj", "{09B8A084-9636-451E-B4AA-884D19E56C9E}"
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{8EC462FD-D22E-90A8-E5CE-7E832BA40C5D}"
+	ProjectSection(SolutionItems) = preProject
+		READMe.md = READMe.md
+	EndProjectSection
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SyncfusionBlazorApp1", "SyncfusionBlazorApp1\SyncfusionBlazorApp1.csproj", "{CCDAC941-AE96-46D1-ADDA-8EFE0444C243}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -11,10 +16,10 @@ Global
 		Release|Any CPU = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
-		{09B8A084-9636-451E-B4AA-884D19E56C9E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{09B8A084-9636-451E-B4AA-884D19E56C9E}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{09B8A084-9636-451E-B4AA-884D19E56C9E}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{09B8A084-9636-451E-B4AA-884D19E56C9E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{CCDAC941-AE96-46D1-ADDA-8EFE0444C243}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{CCDAC941-AE96-46D1-ADDA-8EFE0444C243}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{CCDAC941-AE96-46D1-ADDA-8EFE0444C243}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{CCDAC941-AE96-46D1-ADDA-8EFE0444C243}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
