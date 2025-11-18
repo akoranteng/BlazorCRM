@@ -1,24 +1,66 @@
-# 🧩 BlazorCRM — Modular CRM System with Syncfusion Blazor Controls
+\# Syncfusion Grid Demo – InMemory Collection
 
-A modern, scalable CRM web application built using **Blazor Server (.NET 8)** and **Syncfusion Blazor UI components**. This project demonstrates real-world CRM workflows including customer management, appointment scheduling, and dashboard analytics — ideal for curriculum, demos, and production use.
+
+
+\## Overview
+
+This demo showcases the \*\*Syncfusion Blazor Grid\*\* component bound to a static in‑memory list.  
+
+It is designed for teaching and onboarding, highlighting how to configure the grid, bind data, and enable common features.
+
+
 
 ---
 
-## 📁 Project Folder Structure
 
-```plaintext
-BlazorCRM/
-│
-├── Pages/
-│   ├── Customers/          # Customer list, entry/edit modals
-│   ├── Appointments/       # Scheduler and calendar views
-│   ├── Dashboard/          # Charts, KPIs, and summary cards
-│   └── Shared/Components/  # Reusable UI components (dialogs, forms, cards)
-│
-├── Data/                   # CRM models and sample data
-├── Services/               # Data services and business logic
-├── wwwroot/                # Static assets and Syncfusion styles
-├── Shared/                 # Layouts and navigation
-├── _Imports.razor          # Global component imports
-├── Program.cs              # App configuration and Syncfusion setup
-└── README.md               # Project documentation
+
+\## Features
+
+\- \*\*Cross‑platform Blazor Server app (.NET 8)\*\*
+
+\- \*\*In‑memory data binding\*\* using a `List<Customer>`
+
+\- \*\*Paging and sorting\*\* enabled out of the box
+
+\- \*\*Strongly typed column definitions\*\* using `nameof()`
+
+\- \*\*Clean modular Razor page\*\* (`InMemoryGrid.razor`) for curriculum reuse
+
+\- \*\*Expandable\*\* to API‑backed or CRUD scenarios
+
+
+
+---
+
+
+
+\## Demo Page
+
+\- `InMemoryGrid.razor`  
+
+&nbsp; Displays a grid bound to a static list of customers with paging and sorting enabled.
+
+
+
+\### Sample Code
+
+```razor
+
+<SfGrid DataSource="@customers" AllowPaging="true" AllowSorting="true">
+
+&nbsp;   <GridColumns>
+
+&nbsp;       <GridColumn Field=@nameof(Customer.Id) HeaderText="ID" Width="100" TextAlign="TextAlign.Center" />
+
+&nbsp;       <GridColumn Field=@nameof(Customer.Name) HeaderText="Name" Width="150" />
+
+&nbsp;       <GridColumn Field=@nameof(Customer.Email) HeaderText="Email" Width="200" />
+
+&nbsp;       <GridColumn Field=@nameof(Customer.Country) HeaderText="Country" Width="150" />
+
+&nbsp;   </GridColumns>
+
+</SfGrid>
+
+
+

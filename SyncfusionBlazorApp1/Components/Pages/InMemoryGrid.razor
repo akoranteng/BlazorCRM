@@ -1,0 +1,31 @@
+﻿@page "/InMemoryGrid"
+@using Syncfusion.Blazor.Grids
+
+<h3>In-Memory Grid Demo</h3>
+
+<SfGrid DataSource="@customers" AllowPaging="true" AllowSorting="true">
+    <GridColumns>
+        <GridColumn Field=@nameof(Customer.Id) HeaderText="ID" Width="100" TextAlign="TextAlign.Center" />
+        <GridColumn Field=@nameof(Customer.Name) HeaderText="Name" Width="150" />
+        <GridColumn Field=@nameof(Customer.Email) HeaderText="Email" Width="200" />
+        <GridColumn Field=@nameof(Customer.Country) HeaderText="Country" Width="150" />
+    </GridColumns>
+</SfGrid>
+
+@code {
+    public class Customer
+    {
+        public int Id { get; set; }
+        public string Name { get; set; }
+        public string Email { get; set; }
+        public string Country { get; set; }
+    }
+
+    private List<Customer> customers = new()
+    {
+        new Customer { Id = 1, Name = "Alice", Email = "alice@example.com", Country = "USA" },
+        new Customer { Id = 2, Name = "Bob", Email = "bob@example.com", Country = "UK" },
+        new Customer { Id = 3, Name = "Charlie", Email = "charlie@example.com", Country = "Canada" },
+        new Customer { Id = 4, Name = "Diana", Email = "diana@example.com", Country = "Germany" }
+    };
+}
