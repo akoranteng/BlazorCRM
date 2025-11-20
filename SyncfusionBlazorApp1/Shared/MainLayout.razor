@@ -1,0 +1,21 @@
+﻿@inherits LayoutComponentBase
+
+<div class="page">
+    <aside class="sidebar">
+        <nav class="menu">
+            <a href="/">Home</a>
+            <a href="/ApiGrid">API grid</a>
+        </nav>
+    </aside>
+
+    <main class="content">
+        @Body
+    </main>
+</div>
+
+<style>
+    .page { display: grid; grid-template-columns: 220px 1fr; height: 100vh; }
+    .sidebar { background: #1f2937; color: #fff; padding: 1rem; }
+    .menu a { display:block; color:#fff; text-decoration:none; margin:.5rem 0; }
+    .content { padding: 1rem; overflow:auto; }
+</style>

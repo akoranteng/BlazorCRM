@@ -1,5 +1,4 @@
 ﻿using Syncfusion.Blazor;
-using SyncfusionBlazorApp1;
 using SyncfusionBlazorApp1.Components;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -7,26 +6,32 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
-builder.Services.AddSyncfusionBlazor();
+
+// Add controller support
+builder.Services.AddControllers();
+
+builder.Services.AddScoped(sp => new HttpClient
+{
+    BaseAddress = new Uri("http://localhost:7000/") // match your port
+});
 
 var app = builder.Build();
-//Register Syncfusion license https://help.syncfusion.com/common/essential-studio/licensing/how-to-generate
-//Syncfusion.Licensing.SyncfusionLicenseProvider.RegisterLicense("YOUR LICENSE KEY");
 
-// Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
 {
-    app.UseExceptionHandler("/Error", createScopeForErrors: true);
-    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
+    app.UseExceptionHandler("/Error");
     app.UseHsts();
 }
 
-app.UseHttpsRedirection();
-
+// app.UseHttpsRedirection(); // keep commented if using HTTP only
+app.UseStaticFiles();
+app.UseRouting();
 
 app.UseAntiforgery();
 
-app.MapStaticAssets();
+// Map controllers AND Razor components
+app.MapControllers();
+
 app.MapRazorComponents<App>()
     .AddInteractiveServerRenderMode();
 

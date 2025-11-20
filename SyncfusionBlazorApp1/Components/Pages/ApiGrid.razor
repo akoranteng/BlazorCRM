@@ -1,0 +1,24 @@
+﻿@page "/ApiGrid"
+@using SyncfusionBlazorApp1.Models
+@using System.Net.Http.Json
+@using Syncfusion.Blazor.Grids
+@inject HttpClient Http
+
+<SfGrid DataSource="@customers" AllowPaging="true" AllowSorting="true">
+    <GridColumns>
+        <GridColumn Field="Id" HeaderText="ID" Width="100" TextAlign="TextAlign.Center"></GridColumn>
+        <GridColumn Field="Name" HeaderText="Name" Width="150"></GridColumn>
+        <GridColumn Field="Email" HeaderText="Email" Width="200"></GridColumn>
+        <GridColumn Field="Country" HeaderText="Country" Width="150"></GridColumn>
+    </GridColumns>
+</SfGrid>
+
+@code {
+    private List<Customer>
+    ? customers;
+
+    protected override async Task OnInitializedAsync()
+    {
+    customers = await Http.GetFromJsonAsync<List<Customer>>("api/customers");
+    }
+}
